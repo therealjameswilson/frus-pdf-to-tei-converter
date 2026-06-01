@@ -1,0 +1,22 @@
+{
+  "name": "frus-pdf-to-tei-converter",
+  "version": "0.1.0",
+  "description": "Convert scanned or OCR-backed FRUS source PDFs into draft history.state.gov TEI document markup.",
+  "main": "scripts/serve-frus-converter.js",
+  "scripts": {
+    "start": "node scripts/serve-frus-converter.js",
+    "test": "node scripts/test-frus-converter.js"
+  },
+  "keywords": [
+    "frus",
+    "tei",
+    "history.state.gov",
+    "pdf"
+  ],
+  "author": "James Wilson",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FRUS PDF -> TEI Converter</title>
+    <link rel="stylesheet" href="/styles.css?v=frus-converter-2" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div>
+        <h1>FRUS PDF -> TEI</h1>
+        <p>history.state.gov document format</p>
+      </div>
+      <div class="appbar-actions">
+        <button id="sampleButton" type="button">Sample</button>
+        <button id="extractButton" type="button">Extract</button>
+        <button id="convertButton" type="button">Generate TEI</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel intake-panel" aria-labelledby="intakeTitle">
+        <div class="panel-heading">
+          <h2 id="intakeTitle">PDF</h2>
+          <span id="statusBadge" class="badge">Ready</span>
+        </div>
+
+        <label class="file-drop" for="pdfInput">
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf" />
+          <span id="fileLabel">Choose PDF</span>
+        </label>
+
+        <div id="metrics" class="metrics"></div>
+
+        <div class="metadata-grid">
+          <label>
+            <span>No.</span>
+            <input id="documentNumber" autocomplete="off" />
+          </label>
+          <label>
+            <span>xml:id</span>
+            <input id="documentId" autocomplete="off" />
+          </label>
+          <label class="wide">
+            <span>Title</span>
+            <input id="title" autocomplete="off" />
+          </label>
+          <label>
+            <span>Place</span>
+            <input id="place" autocomplete="off" />
+          </label>
+          <label>
+            <span>Date</span>
+            <input id="dateLabel" autocomplete="off" />
+          </label>
+          <label>
+            <span>ISO date</span>
+            <input id="dateIso" autocomplete="off" />
+          </label>
+          <label>
+            <span>Offset</span>
+            <input id="timezoneOffset" autocomplete="off" />
+          </label>
+          <label class="wide">
+            <span>Caption</span>
+            <input id="caption" autocomplete="off" />
+          </label>
+          <label>
+            <span>Class</span>
+            <input id="classification" autocomplete="off" />
+          </label>
+          <label>
+            <span>Signer</span>
+            <input id="signer" autocomplete="off" />
+          </label>
+        </div>
+
+        <label class="textarea-label">
+          <span>Source Note</span>
+          <textarea id="sourceNote" spellcheck="true"></textarea>
+        </label>
+
+        <details open>
+          <summary>Page Breaks</summary>
+          <textarea id="pageBreaks" class="compact-textarea" spellcheck="false"></textarea>
+        </details>
+
+        <details>
+          <summary>Editorial Notes</summary>
+          <textarea id="editorialNotes" class="compact-textarea" spellcheck="false"></textarea>
+        </details>
+      </section>
+
+      <section class="panel text-panel" aria-labelledby="textTitle">
+        <div class="panel-heading">
+          <h2 id="textTitle">Transcription</h2>
+          <span id="blockCount" class="badge">0 blocks</span>
+        </div>
+        <textarea id="transcription" class="transcription" spellcheck="true"></textarea>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="outputTitle">
+        <div class="panel-heading">
+          <h2 id="outputTitle">Output</h2>
+          <div class="mini-actions">
+            <button id="copyButton" type="button" title="Copy XML">Copy</button>
+            <button id="downloadButton" type="button" title="Download XML">Download</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Output views">
+          <button id="xmlTab" class="tab active" type="button">XML</button>
+          <button id="previewTab" class="tab" type="button">Preview</button>
+          <button id="rulesTab" class="tab" type="button">Rules</button>
+        </div>
+        <textarea id="teiOutput" class="tei-output" spellcheck="false"></textarea>
+        <div id="previewOutput" class="preview-output hidden"></div>
+        <ol id="rulesOutput" class="rules-output hidden"></ol>
+      </section>
+    </main>
+
+    <script src="/app.js?v=frus-converter-2"></script>
+  </body>
+</html>
